@@ -1,0 +1,50 @@
+# Rajasthan Voice Tour Guide - Prometheus Configuration
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'rajasthan-tour-guide-api'
+    static_configs:
+      - targets: ['rajasthan-tour-guide-api:8000']
+    metrics_path: '/metrics'
+    scrape_interval: 10s
+
+  - job_name: 'rajasthan-tour-guide-worker'
+    static_configs:
+      - targets: ['rajasthan-tour-guide-worker:8000']
+    metrics_path: '/metrics'
+    scrape_interval: 30s
+
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:9121']
+    scrape_interval: 15s
+
+  - job_name: 'postgresql'
+    static_configs:
+      - targets: ['postgres-exporter:9187']
+    scrape_interval: 30s
+
+  - job_name: 'node'
+    static_configs:
+      - targets: ['node-exporter:9100']
+    scrape_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          # - alertmanager:9093
+
+# Alert rules configuration
+# alert_rules.yml would be included here

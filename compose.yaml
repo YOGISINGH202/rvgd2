@@ -1,0 +1,47 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://tourguide:tourguide123@database:5432/rajasthan_tour
+      - REDIS_URL=redis://redis:6379/0
+      - DEBUG=True
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  database:
+    image: postgis/postgis:15-3.3
+    container_name: rajasthan_tour_db
+    environment:
+      - POSTGRES_DB=rajasthan_tour
+      - POSTGRES_USER=tourguide
+      - POSTGRES_PASSWORD=tourguide123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tourguide -d rajasthan_tour"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: rajasthan_tour_redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data: {}

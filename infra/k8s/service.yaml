@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: rajasthan-tour-guide-api
+  labels:
+    app: rajasthan-tour-guide
+    tier: backend
+spec:
+  selector:
+    app: rajasthan-tour-guide
+    tier: backend
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8000
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rajasthan-tour-guide-redis
+  labels:
+    app: rajasthan-tour-guide
+    tier: redis
+spec:
+  selector:
+    app: rajasthan-tour-guide-redis
+  ports:
+  - protocol: TCP
+    port: 6379
+    targetPort: 6379
+  type: ClusterIP

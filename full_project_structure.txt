@@ -1,0 +1,264 @@
+rajasthan-voice-tour-guide/
+├── .env.example
+├── .gitignore
+├── LICENSE
+├── README.md
+├── .github/
+│   └── workflows/
+│       └── ci-cd.yml
+├── admin-panel/
+│   ├── .env
+│   ├── index.html
+│   ├── package.json
+│   ├── README.md
+│   ├── vite.config.js
+│   ├── public/
+│   └── src/
+│       ├── App.jsx
+│       ├── index.css
+│       ├── main.jsx
+│       ├── components/
+│       │   ├── ChartWidget.jsx
+│       │   ├── DataTable.jsx
+│       │   ├── MainLayout.jsx
+│       │   └── ModalForm.jsx
+│       ├── context/
+│       │   └── AuthContext.js
+│       ├── pages/
+│       │   ├── Analytics.jsx
+│       │   ├── Dashboard.jsx
+│       │   ├── EventsCalendar.jsx
+│       │   ├── Login.jsx
+│       │   ├── ManageGems.jsx
+│       │   ├── ManagePOIs.jsx
+│       │   ├── ManageUsers.jsx
+│       │   ├── Notifications.jsx
+│       │   └── Settings.jsx
+│       └── services/
+│           └── api.js
+├── ai-models/
+│   ├── README.md
+│   ├── requirements.txt
+│   ├── datasets/
+│   │   ├── folklore_stories.json
+│   │   ├── local_phrases.csv
+│   │   ├── qa_pairs.json
+│   │   ├── rajasthan_history.txt
+│   │   └── user_reviews.json
+│   ├── inference/
+│   │   ├── qa_inference.py
+│   │   ├── speech_recognition.py
+│   │   └── text_to_speech.py
+│   ├── models/
+│   │   ├── nlp_model.h5
+│   │   ├── pronunciation_feedback_model.pth
+│   │   ├── sentence_encoder.pkl
+│   │   └── voice_synthesis_model.onnx
+│   └── training/
+│       ├── evaluate_model.py
+│       ├── fine_tune_bert.py
+│       └── train_nlp_model.py
+├── backend/
+│   ├── .env
+│   ├── main.py
+│   ├── requirements.txt
+│   ├── test.db
+│   ├── api/
+│   │   ├── __init__.py
+│   │   └── v1/
+│   │       ├── __init__.py
+│   │       ├── ai.py
+│   │       ├── auth.py
+│   │       ├── bookings.py
+│   │       ├── chat.py
+│   │       ├── events.py
+│   │       ├── feedback.py
+│   │       ├── gems.py
+│   │       ├── guides.py
+│   │       ├── itinerary.py
+│   │       ├── leaderboard.py
+│   │       ├── messages.py
+│   │       ├── notifications.py
+│   │       ├── pois.py
+│   │       └── safety.py
+│   ├── config/
+│   │   ├── auth.py
+│   │   ├── database.py
+│   │   ├── logging.py
+│   │   └── settings.py
+│   ├── migrations/
+│   │   ├── alembic.ini
+│   │   ├── env.py
+│   │   └── versions/
+│   │       ├── 001_initial_schema.py
+│   │       ├── 002_add_gems_table.py
+│   │       ├── 003_add_itinerary_tables.py
+│   │       ├── 004_add_safety_tables.py
+│   │       └── 005_add_guide_booking_message_tables.py
+│   ├── models/
+│   │   ├── __init__.py
+│   │   ├── badge.py
+│   │   ├── booking.py
+│   │   ├── comment.py
+│   │   ├── event.py
+│   │   ├── follow.py
+│   │   ├── gem.py
+│   │   ├── gem_post.py
+│   │   ├── guide.py
+│   │   ├── itinerary.py
+│   │   ├── itinerary_item.py
+│   │   ├── leaderboard.py
+│   │   ├── like.py
+│   │   ├── message.py
+│   │   ├── notification.py
+│   │   ├── payment.py
+│   │   ├── poi.py
+│   │   ├── post.py
+│   │   ├── post_comment.py
+│   │   ├── review.py
+│   │   ├── sos.py
+│   │   ├── user.py
+│   │   └── user_badge.py
+│   ├── schemas/
+│   │   ├── __init__.py
+│   │   ├── ai.py
+│   │   ├── badge.py
+│   │   ├── booking.py
+│   │   ├── chat.py
+│   │   ├── comment.py
+│   │   ├── event.py
+│   │   ├── feedback.py
+│   │   ├── gem.py
+│   │   ├── gem_post.py
+│   │   ├── guide.py
+│   │   ├── itinerary.py
+│   │   ├── leaderboard.py
+│   │   ├── like.py
+│   │   ├── message.py
+│   │   ├── poi.py
+│   │   ├── post.py
+│   │   ├── safety.py
+│   │   ├── social.py
+│   │   └── user.py
+│   ├── scripts/
+│   │   ├── seed_badges.py
+│   │   └── seed_db.py
+│   ├── services/
+│   │   ├── ai_qa_service.py
+│   │   ├── booking_service.py
+│   │   ├── chat_service.py
+│   │   ├── email_service.py
+│   │   ├── file_storage_service.py
+│   │   ├── gamification_service.py
+│   │   ├── gem_post_service.py
+│   │   ├── gem_service.py
+│   │   ├── geolocation_service.py
+│   │   ├── guide_service.py
+│   │   ├── itinerary_service.py
+│   │   ├── message_service.py
+│   │   ├── notification_service.py
+│   │   ├── payment_service.py
+│   │   ├── recommendation_engine.py
+│   │   ├── social_service.py
+│   │   └── speech_service.py
+│   ├── static/
+│   │   ├── sample_events.json
+│   │   ├── sample_pois.json
+│   │   └── test_audio.mp3
+│   ├── tasks/
+│   │   ├── backup_database_task.py
+│   │   ├── celery_app.py
+│   │   ├── generate_ai_summary_task.py
+│   │   ├── send_sos_alert_task.py
+│   │   └── update_leaderboard_task.py
+│   └── tests/
+│       ├── test_ai_qa.py
+│       ├── test_auth.py
+│       ├── test_gamification.py
+│       ├── test_gem_posts.py
+│       ├── test_gems.py
+│       ├── test_payment.py
+│       ├── test_pois.py
+│       └── test_social.py
+├── docs/
+│   ├── ai-training-guide.md
+│   ├── api-specs.md
+│   ├── app-store-submission.md
+│   ├── architecture.md
+│   ├── changelog.md
+│   ├── contribution-guidelines.md
+│   ├── database-schema.md
+│   ├── deployment-guide.md
+│   ├── launch-success-metrics.md
+│   ├── performance-optimization.md
+│   ├── testing-strategy.md
+│   ├── uat-plan.md
+│   └── user-flow-diagram.png
+├── frontend/
+│   ├── mobile/
+│   │   ├── .env
+│   │   ├── babel.config.js
+│   │   ├── metro.config.js
+│   │   ├── package.json
+│   │   ├── package-lock.json
+│   │   ├── README.md
+│   │   └── __tests__/
+│   │       └── App-test.js
+│   └── web/
+│       ├── package.json
+│       ├── README.md
+│       ├── vite.config.js
+│       ├── public/
+│       └── src/
+│           └── __tests__/
+│               └── App.test.jsx
+├── infra/
+│   ├── docker-compose.yml
+│   ├── Dockerfile
+│   ├── init-db.sh
+│   ├── nginx.conf
+│   ├── grafana/
+│   │   └── dashboards/
+│   │       └── rajasthan-tour-dashboard.json
+│   ├── k8s/
+│   │   ├── deployment.yaml
+│   │   ├── ingress.yaml
+│   │   ├── secrets.yaml
+│   │   └── service.yaml
+│   ├── prometheus/
+│   │   └── prometheus.yml
+│   └── terraform/
+│       ├── main.tf
+│       ├── outputs.tf
+│       └── variables.tf
+├── monitoring/
+│   ├── alerts/
+│   │   └── critical_alerts.yml
+│   ├── grafana/
+│   │   └── dashboards/
+│   │       └── app_metrics.json
+│   ├── logging/
+│   │   └── logging_config.json
+│   ├── prometheus/
+│   │   └── prometheus.yml
+│   └── scripts/
+│       ├── db_health_check.sh
+│       └── health_check.sh
+└── scripts/
+    ├── app_store_assets.py
+    ├── backup_database.sh
+    ├── beta_testing_setup.py
+    ├── deploy.sh
+    ├── export_analytics.py
+    ├── final_deployment_check.py
+    ├── final_uat_coordinator.py
+    ├── initialize_social.py
+    ├── launch_monitoring_setup.py
+    ├── marketing_campaign.py
+    ├── performance_optimization.py
+    ├── phase10_completion_check.py
+    ├── phase10_final_verification.py
+    ├── post_deployment_validation.py
+    ├── seed_badges.py
+    ├── seed_db.py
+    └── seed_social_data.py

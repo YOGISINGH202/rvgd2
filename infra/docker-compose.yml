@@ -1,0 +1,111 @@
+version: '3.8'
+
+services:
+  # PostgreSQL with PostGIS extension
+  database:
+    image: postgis/postgis:13-3.1
+    container_name: rajasthan_db
+    environment:
+      POSTGRES_DB: rajasthan_tour
+      POSTGRES_USER: tour_user
+      POSTGRES_PASSWORD: tour_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tour_user -d rajasthan_tour"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for caching and background tasks
+  redis:
+    image: redis:7-alpine
+    container_name: rajasthan_redis
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # Backend API
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: production
+    container_name: rajasthan_api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://tour_user:tour_password@database:5432/rajasthan_tour
+      - REDIS_URL=redis://redis:6379
+      - ENVIRONMENT=development
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ../backend:/app/backend
+    command: uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Celery Worker
+  worker:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: production
+    container_name: rajasthan_worker
+    environment:
+      - DATABASE_URL=postgresql://tour_user:tour_password@database:5432/rajasthan_tour
+      - REDIS_URL=redis://redis:6379
+      - ENVIRONMENT=development
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ../backend:/app/backend
+    command: celery -A backend.tasks.celery_app worker --loglevel=info
+
+  # Celery Beat (Scheduler)
+  scheduler:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: production
+    container_name: rajasthan_scheduler
+    environment:
+      - DATABASE_URL=postgresql://tour_user:tour_password@database:5432/rajasthan_tour
+      - REDIS_URL=redis://redis:6379
+      - ENVIRONMENT=development
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ../backend:/app/backend
+    command: celery -A backend.tasks.celery_app beat --loglevel=info
+
+  # Adminer for database management
+  adminer:
+    image: adminer
+    container_name: rajasthan_adminer
+    ports:
+      - "8080:8080"
+    depends_on:
+      - database
+
+volumes:
+  postgres_data:
+  redis_data:
